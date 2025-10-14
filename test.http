@@ -1,0 +1,48 @@
+### Get all users
+GET http://localhost:3000/users
+
+### Get user by ID
+GET http://localhost:3000/users/1
+
+### Get user by ID (not found)
+GET http://localhost:3000/users/99
+
+### Add a new user
+POST http://localhost:3000/user
+Content-Type: application/json
+
+{
+    "firstName": "Peter",
+    "lastName": "Jones",
+    "hobby": "Reading"
+}
+
+### Add a new user (validation error)
+POST http://localhost:3000/user
+Content-Type: application/json
+
+{
+    "firstName": "Peter"
+}
+
+### Update a user
+PUT http://localhost:3000/user/1
+Content-Type: application/json
+
+{
+    "hobby": "Swimming"
+}
+
+### Update a user (not found)
+PUT http://localhost:3000/user/99
+Content-Type: application/json
+
+{
+    "hobby": "Swimming"
+}
+
+### Delete a user
+DELETE http://localhost:3000/user/2
+
+### Delete a user (not found)
+DELETE http://localhost:3000/user/99
